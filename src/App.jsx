@@ -1,27 +1,21 @@
-import './App.css';
-import Navbar from './Navbar';
-import Home from './Home';
-import Ajouter from './Ajouter';
-import BlogDetails from './BlogDetails';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'; 
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Achats from "./pages/Achats";
+import Statistiques from "./pages/Statistiques";
 
-function App() {
-
+export default function App() {
   return (
-    <Router>
-      <div className="App">
-        <Navbar />
-        <div className="contenu">
-           {/* <Route path={'/add'} element={<Add/>} /> */}
-          <Routes>
-            <Route exact path='/' element={<Home />} />
-            <Route path='/ajouter' element={<Ajouter />} />
-            <Route path='/blogs/:id' element={<BlogDetails />} />
-          </Routes>
-        </div>
-      </div>
-    </Router>
+    <BrowserRouter>
+      <nav className="bg-blue-600 text-white p-4 flex gap-4">
+        <a href="/">Accueil</a>
+        <a href="/achats">Achats</a>
+        <a href="/statistiques">Statistiques</a>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/achats" element={<Achats />} />
+        <Route path="/statistiques" element={<Statistiques />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;
